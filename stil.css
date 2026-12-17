@@ -28,7 +28,7 @@ a:hover{text-decoration-thickness:2px}
 /* Üst bölüm */
 .ust{position:sticky;top:0;z-index:20;background:var(--yuzey);border-bottom:1px solid var(--cizgi)}
 .ust .sar{display:flex;align-items:center;gap:28px;min-height:76px}
-.logo img{width:118px;height:52px;border-radius:8px}
+.logo img{display:block;width:148px;height:56px}
 .menu{display:flex;gap:4px;margin-left:auto}
 .menu a{color:var(--yazi);text-decoration:none;font-weight:600;font-size:15.5px;padding:10px 12px;border-radius:8px}
 .menu a:hover{background:var(--yumusak)}
@@ -176,7 +176,7 @@ tbody th{color:var(--baslik);font-weight:700;white-space:nowrap}
 }
 @media(max-width:760px){
   .iki,.hizmetler,.subeler{grid-template-columns:minmax(0,1fr)}
-  .ust .sar{min-height:66px}.logo img{width:100px;height:44px}
+  .ust .sar{min-height:66px}.logo img{width:130px;height:49px}
   .hizli{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;inset:auto 0 0;z-index:20;background:var(--yuzey);border-top:1px solid var(--cizgi);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
   .hizli .dugme{font-size:14.5px;padding:8px 6px;gap:6px;min-height:48px}
   .hizli .dugme svg{width:18px;height:18px}
