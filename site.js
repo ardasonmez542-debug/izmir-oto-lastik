@@ -18,7 +18,7 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});
   }
 })();
-/* Kaydırma lastiği: sayfanın neresindeysek sağdaki lastik oraya yuvarlanır. Sadece süs, tıklanmaz. */
+/* Kaydırma lastiği: sayfanın neresindeysek sağdaki lastik oraya yuvarlanır. Tarayıcı çubuğunun yerine geçer, fareyle sürüklenir. */
 (function(){
   var y=document.createElement('div');
   y.className='teker-yol';y.setAttribute('aria-hidden','true');y.hidden=true;
@@ -34,10 +34,21 @@
   }
   function olc(){
     kaydir=document.documentElement.scrollHeight-innerHeight;
-    y.hidden=kaydir<300; /* kısa sayfada gerek yok */
+    y.hidden=kaydir<(y.hidden?300:200); /* kısa sayfada gerek yok, tarayıcının çubuğu kalır */
+    document.documentElement.classList.toggle('teker-var',!y.hidden);
     if(y.hidden)return;
     boy=t.offsetWidth;yol=Math.max(y.clientHeight-boy,1);ciz();
   }
+  var pay=0;
+  function git(e){scrollTo({top:(e.clientY-pay-y.getBoundingClientRect().top)/yol*kaydir,behavior:'instant'})}
+  function birak(){y.classList.remove('tut');y.onpointermove=null}
+  y.addEventListener('pointerdown',function(e){
+    if(e.button)return;
+    var k=t.getBoundingClientRect();
+    pay=e.clientY>=k.top&&e.clientY<=k.bottom?e.clientY-k.top:boy/2; /* lastiği tuttuğun yerden sürüklenir */
+    e.preventDefault();y.setPointerCapture(e.pointerId);y.classList.add('tut');y.onpointermove=git;git(e);
+  });
+  y.addEventListener('pointerup',birak);y.addEventListener('pointercancel',birak);
   addEventListener('scroll',function(){if(!kare&&!y.hidden)kare=requestAnimationFrame(ciz)},{passive:true});
   addEventListener('resize',olc);addEventListener('load',olc);
   if('ResizeObserver' in window)new ResizeObserver(olc).observe(document.body);

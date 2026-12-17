@@ -202,4 +202,8 @@ tbody th{color:var(--baslik);font-weight:700;white-space:nowrap}
 @media (prefers-color-scheme:dark){.teker-yol{--lastik:#5B6C8C}}
 @media(min-width:761px){.teker-yol{top:96px;bottom:24px}}
 @media(min-width:1260px){.teker-yol{--boy:36px;right:20px;top:104px;bottom:32px}.teker-yol::before,.teker-yol i{width:3px;margin-left:-1.5px}}
+/* Lastik görünürken tarayıcının kendi çubuğu gizlenir; fareyle lastik sürüklenir */
+html.teker-var{scrollbar-width:none}
+html.teker-var::-webkit-scrollbar{display:none}
+@media(hover:hover) and (pointer:fine){.teker-yol{pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.teker-yol.tut{cursor:grabbing}}
 @media print{.teker-yol{display:none}}
