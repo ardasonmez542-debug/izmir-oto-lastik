@@ -191,3 +191,15 @@ tbody th{color:var(--baslik);font-weight:700;white-space:nowrap}
   .alt .kol{gap:28px}
 }
 .sube-ad{font-size:21px}
+
+/* Kaydırma lastiği: sayfada ilerledikçe sağ kenarda aşağı yuvarlanır */
+.teker-yol{--boy:18px;--lastik:#24334F;position:fixed;right:1px;top:78px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:var(--boy);z-index:15;pointer-events:none}
+.teker-yol::before,.teker-yol i{content:"";position:absolute;left:50%;top:0;width:2px;height:100%;margin-left:-1px;border-radius:2px;background:var(--cizgi)}
+.teker-yol i{background:var(--bag);opacity:.55;transform:scaleY(0);transform-origin:top}
+.teker{position:absolute;left:0;top:0;width:var(--boy);height:var(--boy);will-change:transform}
+.teker svg{display:block;width:100%;height:100%;stroke:none}
+.teker .l{fill:var(--lastik)}.teker .d{stroke:var(--soluk);stroke-linecap:butt}.teker .j{fill:var(--yuzey)}.teker .k{stroke:var(--lastik)}.teker .g{fill:var(--ara)}
+@media (prefers-color-scheme:dark){.teker-yol{--lastik:#5B6C8C}}
+@media(min-width:761px){.teker-yol{top:96px;bottom:24px}}
+@media(min-width:1260px){.teker-yol{--boy:36px;right:20px;top:104px;bottom:32px}.teker-yol::before,.teker-yol i{width:3px;margin-left:-1.5px}}
+@media print{.teker-yol{display:none}}

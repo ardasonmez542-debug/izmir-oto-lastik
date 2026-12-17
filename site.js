@@ -18,3 +18,28 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});
   }
 })();
+/* Kaydırma lastiği: sayfanın neresindeysek sağdaki lastik oraya yuvarlanır. Sadece süs, tıklanmaz. */
+(function(){
+  var y=document.createElement('div');
+  y.className='teker-yol';y.setAttribute('aria-hidden','true');y.hidden=true;
+  y.innerHTML='<i></i><div class="teker"><svg viewBox="0 0 40 40"><circle class="l" cx="20" cy="20" r="19"/><circle class="d" cx="20" cy="20" r="17.6" stroke-width="2.4" stroke-dasharray="2.6 2.93"/><circle class="j" cx="20" cy="20" r="11.5"/><path class="k" stroke-width="2.8" d="M20 20V9.5M20 20l10-3.2M20 20l6.2 8.5M20 20l-6.2 8.5M20 20l-10-3.2"/><circle class="g" cx="20" cy="20" r="3.6"/></svg></div>';
+  document.body.appendChild(y);
+  var cizgi=y.firstChild,t=y.lastChild,s=t.firstChild,sade=matchMedia('(prefers-reduced-motion:reduce)'),kaydir=0,yol=0,boy=0,kare=0;
+  function ciz(){
+    kare=0;
+    var m=Math.min(Math.max(scrollY/kaydir,0),1)*yol;
+    t.style.transform='translate3d(0,'+m+'px,0)';
+    s.style.transform=sade.matches?'':'rotate('+m/(Math.PI*boy)*360+'deg)'; /* gerçek yuvarlanma: gittiği yol kadar döner */
+    cizgi.style.transform='scaleY('+(m+boy/2)/(yol+boy)+')';
+  }
+  function olc(){
+    kaydir=document.documentElement.scrollHeight-innerHeight;
+    y.hidden=kaydir<300; /* kısa sayfada gerek yok */
+    if(y.hidden)return;
+    boy=t.offsetWidth;yol=Math.max(y.clientHeight-boy,1);ciz();
+  }
+  addEventListener('scroll',function(){if(!kare&&!y.hidden)kare=requestAnimationFrame(ciz)},{passive:true});
+  addEventListener('resize',olc);addEventListener('load',olc);
+  if('ResizeObserver' in window)new ResizeObserver(olc).observe(document.body);
+  olc();
+})();
